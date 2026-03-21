@@ -1,5 +1,7 @@
-export const Experience = () => {
-  return (
-       <section> </section>
 
-    )};
+
+export default function Skills() {
+  return (
+   <div></div>
+  );
+}

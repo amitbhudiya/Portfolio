@@ -1,66 +1,156 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Playfair+Display:wght@400;500;600;700;800&display=swap');
 @import "tailwindcss";
 
 @theme {
-  --color-background: #0f1418;
-  --color-foreground: #f0f2f5;
+  --font-display: "Playfair Display", serif;
+  --font-inter: "Inter", sans-serif;
+  --font-body: "Inter", sans-serif;
 
-  --color-card: #141a1f;
+  --color-background: #171311;
+  --color-foreground: #eee7dc;
 
-  --color-primary: #20b2a6;
-  --color-primary-foreground: #ffffff;
+  --color-card: #211c1a;
+  --color-card-foreground: #eee7dc;
 
-  --color-secondary: #1f2830;
-  --color-secondary-foreground: #20b2a6;
+  --color-popover: #211c1a;
+  --color-popover-foreground: #eee7dc;
 
-  --color-muted: #252e37;
-  --color-muted-foreground: #7a8491;
+  --color-primary: #f06f43;
+  --color-primary-foreground: #171311;
 
-  --color-border: #242b32;
+  --color-secondary: #2a2421;
+  --color-secondary-foreground: #eee7dc;
+
+  --color-muted: #2e2926;
+  --color-muted-foreground: #9d8f82;
+
+  --color-accent: #f06f43;
+  --color-accent-foreground: #171311;
+
+  --color-border: #38302c;
+  --color-input: #38302c;
+  --color-ring: #f06f43;
+
+  --color-cream: #eee7dc;
+  --color-cream-muted: #c2b7aa;
+  --color-charcoal: #171311;
+  --color-charcoal-light: #2a2421;
+  --color-coral: #f06f43;
+  --color-coral-glow: #f58a62;
+  --color-warm-gray: #5b514b;
 
   --radius: 0.75rem;
-
-  --color-highlight: #f5a623;
-  --color-surface: #1a2329;
 }
 
-@layer base {
-  html {
-    scroll-behavior: smooth;
-  }
-  body {
-    background-color: var(--color-background);
-    color: var(--color-foreground);
-    font-family: "Inter", sans-serif;
-  }
+html {
+  scroll-behavior: smooth;
 }
 
-@layer components {
-  .glass {
-    background-color: color-mix(in srgb, var(--color-surface) 50%, transparent);
-    backdrop-filter: blur(16px);
-    border: 1px solid color-mix(in srgb, var(--color-border) 50%, transparent);
-  }
-  .glass-strong {
-    background-color: color-mix(in srgb, var(--color-surface) 80%, transparent);
-    backdrop-filter: blur(24px);
-    border: 1px solid color-mix(in srgb, var(--color-border) 80%, transparent);
-  }
+* {
+  box-sizing: border-box;
+  border-color: var(--color-border);
 }
 
-@layer utilities {
-  @keyframes fade-in {
-    from {
-      opacity: 0;
-      transform: translateY(20px);
-      filter: blur(10px);
-    }
-    to {
-      opacity: 1;
-      transform: translateY(0);
-      filter: blur(0);
-    }
-  }
-  .animate-fade-in {
-    animation: fade-in 0.8s ease-out both;
-  }
+body {
+  margin: 0;
+  font-family: var(--font-inter);
+  background: var(--color-background);
+  color: var(--color-foreground);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  font-family: var(--font-display);
+}
+
+::selection {
+  background: rgb(240 111 67 / 0.3);
+  color: var(--color-cream);
+}
+
+.font-display {
+  font-family: var(--font-display);
+}
+
+.font-body {
+  font-family: var(--font-body);
+}
+
+.font-inter {
+  font-family: var(--font-inter);
+}
+
+.text-gradient {
+  background-image: linear-gradient(135deg, var(--color-coral), var(--color-coral-glow));
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.line-through-animate {
+  position: relative;
+}
+
+.line-through-animate::after {
+  content: "";
+  position: absolute;
+  bottom: -2px;
+  left: 0;
+  width: 100%;
+  height: 2px;
+  background: var(--color-coral);
+  transform: scaleX(0);
+  transform-origin: right;
+  transition: transform 0.4s cubic-bezier(0.77, 0, 0.175, 1);
+}
+
+.line-through-animate:hover::after {
+  transform: scaleX(1);
+  transform-origin: left;
+}
+
+.noise-overlay {
+  position: relative;
+}
+
+.noise-overlay::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.03'/%3E%3C/svg%3E");
+  pointer-events: none;
+  z-index: 1;
+}
+
+.btn-slide-fill {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+}
+
+.btn-slide-fill::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  transform: translateX(-101%);
+  transition: transform 0.35s ease;
+  z-index: -1;
+}
+
+.btn-slide-fill:hover::before {
+  transform: translateX(0);
+}
+
+.btn-slide-fill-dark::before {
+  background: var(--color-charcoal);
+}
+
+.btn-slide-fill-coral::before {
+  background: var(--color-coral);
 }

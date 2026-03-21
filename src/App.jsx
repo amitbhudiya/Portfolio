@@ -1,26 +1,21 @@
-import { Navbar } from "@/layout/Navbar"
-import { Hero } from "@/sections/Hero"
-import { About } from "@/sections/About"
-import { Projects } from "@/sections/Projects"
-import { Experience } from "@/sections/Experience"
-import { Testimonials } from "@/sections/Testimonials"
-import { Contact } from "@/sections/Contact"
+import React from "react";
+import Navbar from "@/layout/Navbar";
+import HeroSection from "@/sections/Hero";
+import About  from "@/sections/About";
+import Education from "@/sections/Education";
+import Projects from "@/sections/Projects";
+import Contact from "@/sections/Contact";
 
-function App() {
+
+export default function App() {
   return (
-    <div className="min-h-screen  overflow-x-hidden">
-        <Navbar />
-      <main>  
-        <Hero />
-        <About />
-        <Projects />
-        <Experience />
-        <Testimonials />
-        <Contact />
-       
-      </main>
+    <div className="min-h-screen bg-background font-inter">
+      <Navbar />
+      <HeroSection />
+      <About />
+      <Education />
+      <Projects />
+      <Contact />
     </div>
-  )
+  );
 }
-
-export default App
